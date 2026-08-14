@@ -52,8 +52,8 @@ Players may either:
 
 #### play phase
 ##### equipment check
-Player starts with one available upgrade token per turn. Playing an equipment
-card costs one upgrade token. In order to play an equipment card, the equipment
+Player starts with one upgrade token per turn. Playing an equipment
+card costs one upgrade token. In addition, in order to play an equipment card, the equipment
 that is to be played must go into the corresponding equipment slot holding the
 tier below it:
 
@@ -61,9 +61,12 @@ wooden sword/shield => silver sword/shield
 silver sword/shield => golden sword/shield
 golden sword/shield => crystal sword/shield
 
-in other words: to play a silver sword, the wooden sword must be equipped. Then,
-the player may play the silver sword by placing it on top of the wooden sword.
+so: has token? has last \<equipment\>? ? can play : nope
+
+An equipment card can only be played to the player's equipment slot.
+
 ##### item card check
+
 item cards must be played to an empty item slot; they cannot go from a player's
 "hand" directly to the play area.
 During the play phase, a player may at any time play an item from their item

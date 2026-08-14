@@ -32,7 +32,21 @@ The monsters are arrayed by tiers.
 The community pile holds all non-enemy cards except wooden swords and wooden
 shields.
 
+## areas
 
+### play area
+the play area is the destination of cards that are played.
+
+but: only one-shots ever go to play area: equip goes to a slot, items go to a
+slot.
+
+it's almost just a heap on which you toss one-shot spells and items that have
+been played from the item slot.
+
+Maybe just call it __the heap__?
+
+resolution: once a card enters the play area, a target for the card must be
+selected and the effect resolved.
 ### Game Phases
 
 There are four phases, occurring in this order:
@@ -50,22 +64,19 @@ Players may either:
 - take the top card of the discard pile (TODO: define--face-up stack of
   non-enemy cards) and the top card of the community pile.
 
+Drawn cards have a destination of the player's hand. Once the cards enter the
+player's hand, the draw phase ends.
+
 #### play phase
-##### equipment check
-Player starts with one upgrade token per turn. Playing an equipment
-card costs one upgrade token. In addition, in order to play an equipment card, the equipment
-that is to be played must go into the corresponding equipment slot holding the
-tier below it:
+Players may play zero or more cards from their hand.
 
-wooden sword/shield => silver sword/shield
-silver sword/shield => golden sword/shield
-golden sword/shield => crystal sword/shield
+The destination of cards when their source is player hand are as follows:
 
-so: has token? has last \<equipment\>? ? can play : nope
+item: item slot
+equipment: equipment slot having equpment with tier - 1
+one-shot spell: play area (?)
 
-An equipment card can only be played to the player's equipment slot.
-
-##### item card check
+##### playing items
 
 item cards must be played to an empty item slot; they cannot go from a player's
 "hand" directly to the play area.
@@ -79,25 +90,68 @@ play item if and only if:
 - the item slot is empty, or
 - the item in the item slot is
 playable at the instant at which the item would be added to the item slot.
-
+,
 Example of unplayable items:
 
 - requires gold sword to play, player only has wooden: UNPLAYABLE/FAIL
 
 The item slot may hold zero or one items.
+
+
+##### playing equipment
+Player starts with one upgrade token per turn. Playing an equipment
+card costs one upgrade token. In addition, in order to play an equipment card, the equipment
+that is to be played must go into the corresponding equipment slot holding the
+tier below it:
+
+wooden sword/shield => silver sword/shield
+silver sword/shield => golden sword/shield
+golden sword/shield => crystal sword/shield
+
+so: has token? has last \<equipment\>? ? can play : nope
+
+An equipment card can only be played to the player's equipment slot.
+
 #### attack phase
+engaging a monster locks a player to the monster. A player remains engaged with
+a monster until the monster is dead.
+
+Check if a player "has a lock on" a monster; e.g. a monster is alive that the
+player previously targeted. If lock, then player may attack locked mon. Else,
+they may target any monster in the lowest tier that contains at least one alive
+monster. Additionally, they may target a monster in the lowest tier + 1 if at
+least one monster in the lowest tier is dead.
+
+##### attack phase resolution
+Attacking a monster involves calculating damage dealt, checking whether target
+survived. If survived: deal clap-back (attack damage of monster - player
+defense)
+
+- target
+- resolve
+  - killed?
+  - effect?
+
+If the monster is not killed, it will attack the player for physical damage:
+
+`monster.attack - player.defense + ...modifiers`
+
+modifiers might be items, etc.
+
 #### cleanup phase
+
+Scoop cards in play area
+place onto discard pile in any order player chooses, face up.
+cards may be protected: player only needs to show the card that will be on top of the discard pile is the only one that
+must be public after the cleanup phase ends.
 
 ### Damage (dmg)
 
 Two types of dmg can be dealt:
 - attack: dealt by attacking with sword
+  - dealt once per turn
 - spell: not affected by enemy defense
-
-
-
-
-
+  - many times per turn
 
 ## Cards
 
@@ -112,6 +166,8 @@ Two types of dmg can be dealt:
 #### Enemy cards
 Only one player may deal damage to any given enemy. once a player deals damage
 to an enemy e, they may not target any other enemies until e is dead.
+
+See lock/locking.
 
 ##### Enemy card attributes
 
@@ -140,8 +196,10 @@ to an enemy e, they may not target any other enemies until e is dead.
 
 ### Areas
 
-- Play
+- Play: heap
 - (3) slots
     - (1) item slot: holds 0-1 [items](#item-cards)
     - (1) sword
     - (1) shield
+- community: all face down, stack of cards
+- discard: ordered, face-up, with only top card showing (public)

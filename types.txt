@@ -1,0 +1,32 @@
+card
+    enemy
+        atk             number
+        def             number
+        hp              number
+        xp              1 | 2
+        effect?
+    non-enemy
+        visibility      all | owner | none
+        item
+            dmg?
+            heal?
+            effect? (shovel: dig item out of discard)
+            condition?
+        equipment
+            atk+
+            tier: wooden | silver | gold | crystal
+        spell
+            dmg?
+            heal?
+            ???
+area
+    hand
+        cards
+    slot
+        item
+            card<item>
+        equip
+            sword       <equip<sword>>  1
+            shield      <equip<shield>> 1
+    community/supply    card<private>[]
+    discard             card<public>, card<private|protected>* if digging, etc.

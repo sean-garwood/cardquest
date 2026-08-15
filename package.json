@@ -1,0 +1,15 @@
+{
+  "name": "cardquest",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev:server": "pnpm --filter @cardquest/server dev",
+    "dev:web": "pnpm --filter @cardquest/web dev",
+    "build": "pnpm -r build",
+    "test": "pnpm -r test"
+  },
+  "packageManager": "pnpm@11.22.0"
+}
